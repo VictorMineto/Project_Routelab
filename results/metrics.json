@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "km": 180.66,
+    "onTimePct": 45.83,
+    "lateMinutes": 2097.58,
+    "lateStops": 26,
+    "waiting": 809.04,
+    "vehiclesUsed": 5,
+    "maxFinish": 327.89
+  },
+  "distance": {
+    "km": 105.44,
+    "onTimePct": 43.75,
+    "lateMinutes": 1879.37,
+    "lateStops": 27,
+    "waiting": 798.43,
+    "vehiclesUsed": 5,
+    "maxFinish": 285.23
+  },
+  "optimized": {
+    "km": 136.3,
+    "onTimePct": 100,
+    "lateMinutes": 0,
+    "lateStops": 0,
+    "waiting": 516.93,
+    "vehiclesUsed": 5,
+    "maxFinish": 248.62
+  }
+}

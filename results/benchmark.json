@@ -1,0 +1,197 @@
+[
+  {
+    "customers": 24,
+    "seed": 7,
+    "vehicles": 3,
+    "baseline": {
+      "km": 120.98,
+      "onTimePct": 54.17,
+      "lateMinutes": 1147.59,
+      "lateStops": 11,
+      "waiting": 454.26,
+      "vehiclesUsed": 3,
+      "maxFinish": 291.79
+    },
+    "distanceOnly": {
+      "km": 74.66,
+      "onTimePct": 62.5,
+      "lateMinutes": 704.64,
+      "lateStops": 9,
+      "waiting": 410.22,
+      "vehiclesUsed": 3,
+      "maxFinish": 267.58
+    },
+    "optimized": {
+      "km": 111.44,
+      "onTimePct": 100,
+      "lateMinutes": 0,
+      "lateStops": 0,
+      "waiting": 278.16,
+      "vehiclesUsed": 3,
+      "maxFinish": 224.83
+    },
+    "search": {
+      "distancePasses": 14,
+      "optimizedPasses": 13,
+      "distanceConverged": true,
+      "optimizedConverged": true,
+      "optimizedEvaluated": 12264
+    }
+  },
+  {
+    "customers": 48,
+    "seed": 42,
+    "vehicles": 5,
+    "baseline": {
+      "km": 180.66,
+      "onTimePct": 45.83,
+      "lateMinutes": 2097.58,
+      "lateStops": 26,
+      "waiting": 809.04,
+      "vehiclesUsed": 5,
+      "maxFinish": 327.89
+    },
+    "distanceOnly": {
+      "km": 105.44,
+      "onTimePct": 43.75,
+      "lateMinutes": 1879.37,
+      "lateStops": 27,
+      "waiting": 798.43,
+      "vehiclesUsed": 5,
+      "maxFinish": 285.23
+    },
+    "optimized": {
+      "km": 136.3,
+      "onTimePct": 100,
+      "lateMinutes": 0,
+      "lateStops": 0,
+      "waiting": 516.93,
+      "vehiclesUsed": 5,
+      "maxFinish": 248.62
+    },
+    "search": {
+      "distancePasses": 24,
+      "optimizedPasses": 33,
+      "distanceConverged": true,
+      "optimizedConverged": true,
+      "optimizedEvaluated": 121584
+    }
+  },
+  {
+    "customers": 48,
+    "seed": 19,
+    "vehicles": 5,
+    "baseline": {
+      "km": 132.4,
+      "onTimePct": 41.67,
+      "lateMinutes": 1595.47,
+      "lateStops": 28,
+      "waiting": 715.95,
+      "vehiclesUsed": 5,
+      "maxFinish": 291.16
+    },
+    "distanceOnly": {
+      "km": 107.52,
+      "onTimePct": 45.83,
+      "lateMinutes": 1915.6,
+      "lateStops": 26,
+      "waiting": 735.25,
+      "vehiclesUsed": 5,
+      "maxFinish": 330.27
+    },
+    "optimized": {
+      "km": 116.09,
+      "onTimePct": 100,
+      "lateMinutes": 0,
+      "lateStops": 0,
+      "waiting": 475.06,
+      "vehiclesUsed": 5,
+      "maxFinish": 225.09
+    },
+    "search": {
+      "distancePasses": 16,
+      "optimizedPasses": 25,
+      "distanceConverged": true,
+      "optimizedConverged": true,
+      "optimizedEvaluated": 92976
+    }
+  },
+  {
+    "customers": 48,
+    "seed": 73,
+    "vehicles": 5,
+    "baseline": {
+      "km": 163.67,
+      "onTimePct": 58.33,
+      "lateMinutes": 1394.95,
+      "lateStops": 20,
+      "waiting": 699.27,
+      "vehiclesUsed": 5,
+      "maxFinish": 288.25
+    },
+    "distanceOnly": {
+      "km": 94.51,
+      "onTimePct": 62.5,
+      "lateMinutes": 899.16,
+      "lateStops": 18,
+      "waiting": 700.37,
+      "vehiclesUsed": 5,
+      "maxFinish": 273.68
+    },
+    "optimized": {
+      "km": 126.98,
+      "onTimePct": 100,
+      "lateMinutes": 0,
+      "lateStops": 0,
+      "waiting": 524.29,
+      "vehiclesUsed": 5,
+      "maxFinish": 222.71
+    },
+    "search": {
+      "distancePasses": 32,
+      "optimizedPasses": 27,
+      "distanceConverged": true,
+      "optimizedConverged": true,
+      "optimizedEvaluated": 100128
+    }
+  },
+  {
+    "customers": 72,
+    "seed": 101,
+    "vehicles": 8,
+    "baseline": {
+      "km": 259.87,
+      "onTimePct": 56.94,
+      "lateMinutes": 2409.32,
+      "lateStops": 31,
+      "waiting": 1131.02,
+      "vehiclesUsed": 8,
+      "maxFinish": 305.56
+    },
+    "distanceOnly": {
+      "km": 139.39,
+      "onTimePct": 45.83,
+      "lateMinutes": 3254.25,
+      "lateStops": 39,
+      "waiting": 1055.84,
+      "vehiclesUsed": 7,
+      "maxFinish": 266.45
+    },
+    "optimized": {
+      "km": 194.64,
+      "onTimePct": 100,
+      "lateMinutes": 0,
+      "lateStops": 0,
+      "waiting": 815.01,
+      "vehiclesUsed": 8,
+      "maxFinish": 276.6
+    },
+    "search": {
+      "distancePasses": 60,
+      "optimizedPasses": 60,
+      "distanceConverged": false,
+      "optimizedConverged": false,
+      "optimizedEvaluated": 490320
+    }
+  }
+]
