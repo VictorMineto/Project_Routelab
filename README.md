@@ -18,7 +18,7 @@ How can a dispatcher serve the same customers with the same fleet, while reducin
 | Distance-only search | 105.44 | 43.8% | 27 | 1879.4 | 5 |
 | Time-aware search | 136.30 | 100.0% | 0 | 0.0 | 5 |
 
-Time-aware search reduces model distance by **24.6%** and improves on-time service by **54.2 percentage points** versus the baseline. These are computed results on synthetic data, not a claim about a real carrier. The distance-only ablation uses the same search operators but removes lateness penalties.
+Time-aware search reduces model distance by 24.6% and improves on-time service by 54.2 percentage points versus the baseline. These are computed results on synthetic data, not a claim about a real carrier. The distance-only ablation uses the same search operators but removes lateness penalties.
 
 ## Model
 
