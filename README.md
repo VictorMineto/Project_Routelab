@@ -4,9 +4,13 @@
 
 How can a dispatcher serve the same customers with the same fleet, while reducing unnecessary travel and improving delivery punctuality? RouteLab compares an operationally plausible nearest-neighbor dispatcher with a constraint-aware local-search optimizer.
 
-![Baseline and optimized routes, same synthetic city](docs/comparison.svg)
+![Synchronized replay of baseline and optimized deliveries](docs/delivery-replay.gif)
 
-[Interactive synchronized maps](docs/index.html) (download and open in a browser) · [Benchmark data](results/benchmark.json) · [Delivery-level schedule](results/schedule.csv) · [Technical notes](docs/methodology.md)
+**Delivery replay.** Both plans start at the same simulated time. Vehicle markers move along the computed routes; stops change from pending to on-time or late at service start. The clock advances in 10-minute steps (with a final partial step), and the animation pauses on the final comparison. Distances use the model's planar geometry.
+
+[Static full-route comparison](docs/comparison.svg)
+
+[Benchmark data](results/benchmark.json) · [Delivery-level schedule](results/schedule.csv) · [Technical notes](docs/methodology.md)
 
 ## Results : reference day
 
@@ -64,19 +68,20 @@ node src/cli.mjs --customers 72 --seed 101 --out output
 node src/cli.mjs --input data/reference.json --out output
 ```
 
-Open `output/index.html` in a browser. Both maps pan and zoom together; hover stops to inspect the vehicle, visit order, service time and lateness. GitHub displays the static SVG above; its README cannot run JavaScript.
+Open `output/delivery-replay.gif` or `output/comparison.svg`. The GIF is generated from the computed routes and is displayed directly on GitHub without JavaScript or a web server. The CSV contains exact stop-level timings.
 
 ## Repository
 
 ```text
 src/core.mjs         instance validation, dispatch, search and metrics
-src/visualize.mjs    SVG, synchronized HTML demo, schedule CSV
+src/visualize.mjs    static SVG and schedule CSV
+src/animate.mjs      synchronized GIF replay (no dependencies)
 src/cli.mjs          command-line interface
 src/benchmark.mjs    multi-instance comparison
 test/core.test.mjs   unit and invariant tests
 data/reference.json  exact reference-day input
 results/             reference results and multi-scenario benchmark
-docs/                visuals, interactive demo and mathematical notes
+docs/                visuals, animated replay and mathematical notes
 ```
 
 ## Limitations and next steps
