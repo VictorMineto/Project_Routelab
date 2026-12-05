@@ -1,0 +1,4 @@
+*.py linguist-language=Python
+docs/*.svg linguist-generated=true
+docs/*.gif linguist-generated=true
+results/** linguist-generated=true

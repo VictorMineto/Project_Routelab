@@ -56,22 +56,39 @@ All results below use the same search budget (60 accepted moves maximum). No tun
 
 See [benchmark.json](results/benchmark.json) for late minutes, fleet use, search convergence and evaluated move counts. The heuristic is not an exact solver. Local convergence does not prove global optimality.
 
+## Reproduce in Python
+
+Python 3.10+; no Node.js, external API or credentials required.
+
+```bash
+python -m venv .venv
+# Activate: .venv\Scripts\Activate.ps1 (Windows PowerShell)
+# or source .venv/bin/activate (Linux/macOS)
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python -m routelab demo --input data/reference.json --out output
+python -m routelab benchmark --out output
+```
+
+The demo exports the exact instance, solution, metrics, stop-by-stop schedule, comparison SVG and animated GIF. Use `--customers`, `--seed`, `--passes`, `--input` or `--no-animation` to configure the experiment.
+
 ## Repository
 
 ```text
-src/core.mjs         instance validation, dispatch, search and metrics
-src/visualize.mjs    static SVG and schedule CSV
-src/animate.mjs      synchronized GIF replay (no dependencies)
-src/cli.mjs          command-line interface
-src/benchmark.mjs    multi-instance comparison
-test/core.test.mjs   unit and invariant tests
-data/reference.json  exact reference-day input
-results/             reference results and multi-scenario benchmark
-docs/                visuals, animated replay and mathematical notes
+src/routelab/core.py       instance validation, dispatch, search and metrics
+src/routelab/visualize.py  Matplotlib maps, Pillow GIF and schedule CSV
+src/routelab/benchmark.py  five-scenario evaluation
+src/routelab/__main__.py   command-line interface
+tests/                     invariants, regression and output tests
+data/reference.json        exact reference-day input
+results/                   committed reference metrics and solutions
+docs/                      reference visuals and technical notes
 ```
+
+The committed reference figures and results are retained from the original implementation. The Python port uses the same deterministic generator and search order. Regression tests compare the computed metrics and routes against the committed reference data; the CLI independently regenerates the visualizations using Matplotlib and Pillow. GitHub Actions runs tests and exports a new Python replay without committing files automatically.
 
 ## Limitations and next steps
 
 The model is deliberately transparent: no traffic, road network, stochastic travel times, vehicle-specific costs, pickup precedence or dynamic orders. The baseline constructor can fail on a feasible but tightly constrained instance. A failure is reported rather than silently dropping customers. A production extension would use a road travel-time matrix, real operational cost calibration and a stronger solver with a time budget and lower bounds.
 
-All figures and schedules are generated from the same implementation. No external API or credentials are required.
+All Python-generated figures and schedules use the same evaluated routes. No external API or credentials are required.
