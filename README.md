@@ -1,6 +1,6 @@
-# RouteLab — Last-mile delivery optimization
+# RouteLab - Last-mile delivery optimization
 
-**Operations research · Vehicle routing · Time windows · Reproducible experiments**
+**Operations research - Vehicle routing - Time windows**
 
 How can a dispatcher serve the same customers with the same fleet, while reducing unnecessary travel and improving delivery punctuality? RouteLab compares an operationally plausible nearest-neighbor dispatcher with a constraint-aware local-search optimizer.
 
@@ -8,7 +8,7 @@ How can a dispatcher serve the same customers with the same fleet, while reducin
 
 [Interactive synchronized maps](docs/index.html) (download and open in a browser) · [Benchmark data](results/benchmark.json) · [Delivery-level schedule](results/schedule.csv) · [Technical notes](docs/methodology.md)
 
-## Results — reference day
+## Results : reference day
 
 48 customers, 5 identical vehicles, capacity 35 units per vehicle, an eight-hour shift and a constant travel speed of 30 km/h. The same seeded synthetic instance is used for all methods.
 
@@ -22,11 +22,11 @@ Time-aware search reduces model distance by **24.6%** and improves on-time servi
 
 ## Model
 
-This is a capacitated vehicle routing problem with **soft latest-service time windows** (CVRPTW variant). Each stop is assigned exactly once; each route starts and ends at the depot; vehicle capacity and return before shift end are hard constraints. Early arrivals wait until the window opens. Late service is permitted but penalized.
+This is a capacitated vehicle routing problem with soft latest-service time windows (CVRPTW variant). Each stop is assigned exactly once. each route starts and ends at the depot. vehicle capacity and return before shift end are hard constraints. Early arrivals wait until the window opens. Late service is permitted but penalized.
 
 The objective minimizes:
 
-`total_distance_km + 0.6 × total_late_minutes + 5 × number_of_late_stops`
+total_distance_km + 0.6 * total_late_minutes + 5 * number_of_late_stops
 
 Weights are illustrative cost equivalents, not calibrated financial costs. The distance is Euclidean in a synthetic planar city. A road-network travel-time matrix would be needed for deployment.
 
@@ -35,8 +35,8 @@ Weights are illustrative cost equivalents, not calibrated financial costs. The d
 1. Generate a seeded instance with spatial clusters, heterogeneous demands, service durations and time windows.
 2. Build a capacity- and shift-feasible baseline by round-robin nearest-neighbor dispatch.
 3. Improve the plan with deterministic best-improvement local search: intra-route 2-opt and relocation, inter-route relocation and swap.
-4. Independently validate coverage, capacity, time propagation and depot return; export service-level schedules.
-5. Compare against both baseline and distance-only search, and generate static and interactive visuals.
+4. Independently validate coverage, capacity and time propagation
+5. Compare against both baseline and distance-only search
 
 ## Multi-scenario benchmark
 
@@ -50,7 +50,7 @@ All results below use the same search budget (60 accepted moves maximum). No tun
 | 48 / 73 | 163.67 | 94.51 | 126.98 | 58.3% | 62.5% | 100.0% |
 | 72 / 101 | 259.87 | 139.39 | 194.64 | 56.9% | 45.8% | 100.0% |
 
-See [benchmark.json](results/benchmark.json) for late minutes, fleet use, search convergence and evaluated move counts. The heuristic is not an exact solver; local convergence does not prove global optimality.
+See [benchmark.json](results/benchmark.json) for late minutes, fleet use, search convergence and evaluated move counts. The heuristic is not an exact solver. Local convergence does not prove global optimality.
 
 ## Run locally
 
@@ -81,6 +81,6 @@ docs/                visuals, interactive demo and mathematical notes
 
 ## Limitations and next steps
 
-The model is deliberately transparent: no traffic, road network, stochastic travel times, vehicle-specific costs, pickup precedence or dynamic orders. The baseline constructor can fail on a feasible but tightly constrained instance; a failure is reported rather than silently dropping customers. A production extension would use a road travel-time matrix, real operational cost calibration and a stronger solver with a time budget and lower bounds.
+The model is deliberately transparent: no traffic, road network, stochastic travel times, vehicle-specific costs, pickup precedence or dynamic orders. The baseline constructor can fail on a feasible but tightly constrained instance. A failure is reported rather than silently dropping customers. A production extension would use a road travel-time matrix, real operational cost calibration and a stronger solver with a time budget and lower bounds.
 
 All figures and schedules are generated from the same implementation. No external API or credentials are required.
