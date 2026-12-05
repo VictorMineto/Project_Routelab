@@ -10,7 +10,7 @@ How can a dispatcher serve the same customers with the same fleet, while reducin
 
 [Static full-route comparison](docs/comparison.svg)
 
-[Benchmark data](results/benchmark.json) · [Delivery-level schedule](results/schedule.csv) · [Technical notes](docs/methodology.md)
+[Technical notes](docs/methodology.md)
 
 ## Results : reference day
 
@@ -55,20 +55,6 @@ All results below use the same search budget (60 accepted moves maximum). No tun
 | 72 / 101 | 259.87 | 139.39 | 194.64 | 56.9% | 45.8% | 100.0% |
 
 See [benchmark.json](results/benchmark.json) for late minutes, fleet use, search convergence and evaluated move counts. The heuristic is not an exact solver. Local convergence does not prove global optimality.
-
-## Run locally
-
-Requires Node.js 20+ (no third-party dependencies). From the repository root:
-
-```bash
-npm test
-npm run demo
-npm run benchmark
-node src/cli.mjs --customers 72 --seed 101 --out output
-node src/cli.mjs --input data/reference.json --out output
-```
-
-Open `output/delivery-replay.gif` or `output/comparison.svg`. The GIF is generated from the computed routes and is displayed directly on GitHub without JavaScript or a web server. The CSV contains exact stop-level timings.
 
 ## Repository
 
